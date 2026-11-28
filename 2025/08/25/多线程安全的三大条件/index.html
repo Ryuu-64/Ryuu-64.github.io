@@ -23,7 +23,7 @@
     <meta name="description" content="总结来说，多线程安全主要要满足 三大条件： 原子性（Atomicity） 操作不可分割，要么全部成功，要么全部失败。[1] 123456789int x &#x3D; 0;&#x2F;&#x2F; 原子性保证Interlocked.Increment(ref x); &#x2F;&#x2F; 原子 +1，不会丢失更新&#x2F;&#x2F; 非原子性&#x2F;&#x2F; 其实是 load → add → store，可能被打断，导致多个线程覆盖&#x2F;&#x2F; 例如线程a正在++，这个过程中线">
 <meta property="og:type" content="article">
 <meta property="og:title" content="多线程安全的三大条件">
-<meta property="og:url" content="http://example.com/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/index.html">
+<meta property="og:url" content="https://ryuu-64.github.io/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/index.html">
 <meta property="og:site_name" content="Ryuu 的个人博客">
 <meta property="og:description" content="总结来说，多线程安全主要要满足 三大条件： 原子性（Atomicity） 操作不可分割，要么全部成功，要么全部失败。[1] 123456789int x &#x3D; 0;&#x2F;&#x2F; 原子性保证Interlocked.Increment(ref x); &#x2F;&#x2F; 原子 +1，不会丢失更新&#x2F;&#x2F; 非原子性&#x2F;&#x2F; 其实是 load → add → store，可能被打断，导致多个线程覆盖&#x2F;&#x2F; 例如线程a正在++，这个过程中线">
 <meta property="og:locale" content="zh_CN">
@@ -38,7 +38,7 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://example.com/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/">
+<link rel="canonical" href="https://ryuu-64.github.io/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/","path":"2025/08/25/多线程安全的三大条件/","title":"多线程安全的三大条件"}</script>
@@ -210,7 +210,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/">
+    <link itemprop="mainEntityOfPage" href="https://ryuu-64.github.io/2025/08/25/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E4%B8%89%E5%A4%A7%E6%9D%A1%E4%BB%B6/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">

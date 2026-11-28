@@ -23,7 +23,7 @@
     <meta name="description" content="用 Agent 做事时，最容易产生错觉的一句话是：继续。 继续查、继续改、继续修、继续总结。对话还没爆 token，模型也还在回应，好像就还能往下推进。可很多长任务不是死在上下文窗口不够长，而是死在上下文已经变脏了。 它读过太多中间材料，留下太多旧假设；它跑过几轮失败命令，记住了几条已经废弃的解释；它同时背着研究、规划、实现、验证和发布几个目标。表面上它还在执行，实际上当前判断已经被旧上下文拖住了">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Agent 任务粒度：什么时候该拆任务，什么时候该继续聊">
-<meta property="og:url" content="http://example.com/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/index.html">
+<meta property="og:url" content="https://ryuu-64.github.io/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/index.html">
 <meta property="og:site_name" content="Ryuu 的个人博客">
 <meta property="og:description" content="用 Agent 做事时，最容易产生错觉的一句话是：继续。 继续查、继续改、继续修、继续总结。对话还没爆 token，模型也还在回应，好像就还能往下推进。可很多长任务不是死在上下文窗口不够长，而是死在上下文已经变脏了。 它读过太多中间材料，留下太多旧假设；它跑过几轮失败命令，记住了几条已经废弃的解释；它同时背着研究、规划、实现、验证和发布几个目标。表面上它还在执行，实际上当前判断已经被旧上下文拖住了">
 <meta property="og:locale" content="zh_CN">
@@ -38,7 +38,7 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://example.com/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/">
+<link rel="canonical" href="https://ryuu-64.github.io/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/","path":"2026/07/20/Agent-任务粒度-什么时候该拆任务什么时候该继续聊/","title":"Agent 任务粒度：什么时候该拆任务，什么时候该继续聊"}</script>
@@ -210,7 +210,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/">
+    <link itemprop="mainEntityOfPage" href="https://ryuu-64.github.io/2026/07/20/Agent-%E4%BB%BB%E5%8A%A1%E7%B2%92%E5%BA%A6-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E6%8B%86%E4%BB%BB%E5%8A%A1%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%BB%A7%E7%BB%AD%E8%81%8A/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">

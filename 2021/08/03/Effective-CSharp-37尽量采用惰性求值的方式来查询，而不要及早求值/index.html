@@ -23,7 +23,7 @@
     <meta name="description" content="定义查询操作，程序并不会立刻把数据获取并填充至序列，因为定义的实际上只是一套执行步骤，当真正需要遍历结果时，才会执行。每迭代一遍产生一套新结果，这叫做惰性求值 (lazy evaluation)，反之，若像普通代码一样直接查询某套变量的取值并立即记录，那么就称为及早求值 (eager evaluation)。[1] 若定义查询操作需多次执行，请考虑采用哪种求值方式。是给数据做一份快照，还是先把逻辑">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Effective-CSharp-37尽量采用惰性求值的方式来查询，而不要及早求值">
-<meta property="og:url" content="http://example.com/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/index.html">
+<meta property="og:url" content="https://ryuu-64.github.io/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/index.html">
 <meta property="og:site_name" content="Ryuu 的个人博客">
 <meta property="og:description" content="定义查询操作，程序并不会立刻把数据获取并填充至序列，因为定义的实际上只是一套执行步骤，当真正需要遍历结果时，才会执行。每迭代一遍产生一套新结果，这叫做惰性求值 (lazy evaluation)，反之，若像普通代码一样直接查询某套变量的取值并立即记录，那么就称为及早求值 (eager evaluation)。[1] 若定义查询操作需多次执行，请考虑采用哪种求值方式。是给数据做一份快照，还是先把逻辑">
 <meta property="og:locale" content="zh_CN">
@@ -37,7 +37,7 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://example.com/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/">
+<link rel="canonical" href="https://ryuu-64.github.io/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/","path":"2021/08/03/Effective-CSharp-37尽量采用惰性求值的方式来查询，而不要及早求值/","title":"Effective-CSharp-37尽量采用惰性求值的方式来查询，而不要及早求值"}</script>
@@ -208,7 +208,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/">
+    <link itemprop="mainEntityOfPage" href="https://ryuu-64.github.io/2021/08/03/Effective-CSharp-37%E5%B0%BD%E9%87%8F%E9%87%87%E7%94%A8%E6%83%B0%E6%80%A7%E6%B1%82%E5%80%BC%E7%9A%84%E6%96%B9%E5%BC%8F%E6%9D%A5%E6%9F%A5%E8%AF%A2%EF%BC%8C%E8%80%8C%E4%B8%8D%E8%A6%81%E5%8F%8A%E6%97%A9%E6%B1%82%E5%80%BC/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">

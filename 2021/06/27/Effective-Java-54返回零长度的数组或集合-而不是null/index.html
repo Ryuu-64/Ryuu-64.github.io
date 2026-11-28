@@ -23,7 +23,7 @@
     <meta name="description" content="将null而不是0长度的数组或集合返回是不合常理的，这使得客户端中必须得有额外代码以处理null的代码。[1]编写客户端程序的程序员有可能忘记写代码来处理null，这样的错误可能很久都不会被发现。返回null也会使得其实现代码更加复杂。[2] 有时候会有人认为: null返回值会比零长度集合或数组更好，因为它避免了分配长度容器所需的开销。这种观点是站不住脚的，原因有二:[3]  在这个级别上担心性">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Effective-Java-54返回零长度的数组或集合,而不是null">
-<meta property="og:url" content="http://example.com/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/index.html">
+<meta property="og:url" content="https://ryuu-64.github.io/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/index.html">
 <meta property="og:site_name" content="Ryuu 的个人博客">
 <meta property="og:description" content="将null而不是0长度的数组或集合返回是不合常理的，这使得客户端中必须得有额外代码以处理null的代码。[1]编写客户端程序的程序员有可能忘记写代码来处理null，这样的错误可能很久都不会被发现。返回null也会使得其实现代码更加复杂。[2] 有时候会有人认为: null返回值会比零长度集合或数组更好，因为它避免了分配长度容器所需的开销。这种观点是站不住脚的，原因有二:[3]  在这个级别上担心性">
 <meta property="og:locale" content="zh_CN">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://example.com/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/">
+<link rel="canonical" href="https://ryuu-64.github.io/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/","path":"2021/06/27/Effective-Java-54返回零长度的数组或集合-而不是null/","title":"Effective-Java-54返回零长度的数组或集合,而不是null"}</script>
@@ -206,7 +206,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/">
+    <link itemprop="mainEntityOfPage" href="https://ryuu-64.github.io/2021/06/27/Effective-Java-54%E8%BF%94%E5%9B%9E%E9%9B%B6%E9%95%BF%E5%BA%A6%E7%9A%84%E6%95%B0%E7%BB%84%E6%88%96%E9%9B%86%E5%90%88-%E8%80%8C%E4%B8%8D%E6%98%AFnull/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">

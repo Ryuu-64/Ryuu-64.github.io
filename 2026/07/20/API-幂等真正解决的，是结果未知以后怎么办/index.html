@@ -23,7 +23,7 @@
     <meta name="description" content="很多人第一次听到 API 幂等，是从“防重复提交”开始的。 用户点了一次提交，页面没反应，又点了一次。前端给按钮加个 loading，提交后禁用三秒，看起来问题就解决了。再高级一点，加个 token，或者在 Redis 里 setnx 一下，同一个请求不要重复处理。 这些做法不是没用。 但如果你把 API 幂等理解成“防用户手快”，就会低估它真正要处理的场景。线上很多重复执行，并不是用户连续点了两">
 <meta property="og:type" content="article">
 <meta property="og:title" content="API 幂等真正解决的，是“结果未知以后怎么办”">
-<meta property="og:url" content="http://example.com/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/index.html">
+<meta property="og:url" content="https://ryuu-64.github.io/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/index.html">
 <meta property="og:site_name" content="Ryuu 的个人博客">
 <meta property="og:description" content="很多人第一次听到 API 幂等，是从“防重复提交”开始的。 用户点了一次提交，页面没反应，又点了一次。前端给按钮加个 loading，提交后禁用三秒，看起来问题就解决了。再高级一点，加个 token，或者在 Redis 里 setnx 一下，同一个请求不要重复处理。 这些做法不是没用。 但如果你把 API 幂等理解成“防用户手快”，就会低估它真正要处理的场景。线上很多重复执行，并不是用户连续点了两">
 <meta property="og:locale" content="zh_CN">
@@ -38,7 +38,7 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://example.com/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/">
+<link rel="canonical" href="https://ryuu-64.github.io/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/","path":"2026/07/20/API-幂等真正解决的，是结果未知以后怎么办/","title":"API 幂等真正解决的，是“结果未知以后怎么办”"}</script>
@@ -210,7 +210,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/">
+    <link itemprop="mainEntityOfPage" href="https://ryuu-64.github.io/2026/07/20/API-%E5%B9%82%E7%AD%89%E7%9C%9F%E6%AD%A3%E8%A7%A3%E5%86%B3%E7%9A%84%EF%BC%8C%E6%98%AF%E7%BB%93%E6%9E%9C%E6%9C%AA%E7%9F%A5%E4%BB%A5%E5%90%8E%E6%80%8E%E4%B9%88%E5%8A%9E/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
