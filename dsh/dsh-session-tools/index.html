@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepSeek Harness 并行子会话与结果回传 · @ryuu-64/dsh-session-tools · Ryuu</title><meta name="description" content="用 @ryuu-64/dsh-session-tools 让 DeepSeek Harness 的 AI 新开多个子会话并行做任务、追发要求，再把结果带回原会话。">
+<title>DeepSeek Harness 会话工具插件 · @ryuu-64/dsh-session-tools · Ryuu</title><meta name="description" content="@ryuu-64/dsh-session-tools 是 DeepSeek Harness 的会话工具插件。让 AI 新建会话、给其他会话发消息，再按任务回执取回对应回复。并行任务完成一项，就可以先收回一项。">
 <link rel="canonical" href="https://www.ryuu64.top/dsh/dsh-session-tools/">
 <script>if (location.hostname === "ryuu-64.github.io") location.replace("https://www.ryuu64.top/dsh/dsh-session-tools/" + location.search + location.hash)</script>
 <link rel="alternate" hreflang="zh-CN" href="https://www.ryuu64.top/dsh/dsh-session-tools/">
 <link rel="alternate" hreflang="en" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
 <link rel="alternate" hreflang="x-default" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
-<meta property="og:type" content="website"><meta property="og:title" content="DeepSeek Harness 并行子会话与结果回传 · @ryuu-64/dsh-session-tools">
-<meta property="og:url" content="https://www.ryuu64.top/dsh/dsh-session-tools/"><meta property="og:description" content="用 @ryuu-64/dsh-session-tools 让 DeepSeek Harness 的 AI 新开多个子会话并行做任务、追发要求，再把结果带回原会话。">
+<meta property="og:type" content="website"><meta property="og:title" content="DeepSeek Harness 会话工具插件 · @ryuu-64/dsh-session-tools">
+<meta property="og:url" content="https://www.ryuu64.top/dsh/dsh-session-tools/"><meta property="og:description" content="@ryuu-64/dsh-session-tools 是 DeepSeek Harness 的会话工具插件。让 AI 新建会话、给其他会话发消息，再按任务回执取回对应回复。并行任务完成一项，就可以先收回一项。">
 <meta property="og:image" content="https://www.ryuu64.top/dsh/assets/session-tools.png">
 <link rel="stylesheet" href="/dsh/assets/catalog.css"></head><body>
 <header class="top shell"><a class="brand" href="/dsh/zh/"><span class="monogram" aria-hidden="true">R</span>@ryuu-64 DSH 插件</a><nav aria-label="@ryuu-64 DSH 插件"><a href="/">博客</a><a href="/dsh/en/dsh-session-tools/" hreflang="en">English</a></nav></header>
 <main class="shell"><div class="detail-heading">
     <a class="back" href="/dsh/zh/">← @ryuu-64 DSH 插件</a>
     <div class="detail-title"><span class="mark" aria-hidden="true">⇄</span><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools"><code>@ryuu-64/dsh-session-tools</code></a></div>
-    <h1>并行派任务到子会话，取回结果</h1><p>用 @ryuu-64/dsh-session-tools 让 DeepSeek Harness 的 AI 新开多个子会话并行做任务、追发要求，再把结果带回原会话。</p>
-    <div class="actions"><a class="primary" href="#install">安装</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-session-tools">GitHub 源码</a></div></div>
+    <h1>新建会话、跨会话发消息、取回回复</h1><p>@ryuu-64/dsh-session-tools 是 DeepSeek Harness 的会话工具插件。让 AI 新建会话、给其他会话发消息，再按任务回执取回对应回复。并行任务完成一项，就可以先收回一项。</p>
+    <div class="actions"><a class="primary" href="#install">安装</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-session-tools">GitHub 源码</a></div><section class="tool-summary"><h2>会话工具</h2>
+    <dl><dt><code>session_create</code></dt><dd>新建会话，并可同时派发第一条任务。</dd><dt><code>session_send</code></dt><dd>给已有会话发消息或追发任务，取得消息回执。</dd><dt><code>session_wait</code></dt><dd>按回执等待并取回这条任务对应的回复。也可以同时等多条回执。</dd></dl>
+    <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/tool-reference.md">工具和消息回执说明 ↗</a></section></div>
     <div class="detail-grid"><section class="preview"><h2>实机截图</h2><a class="screenshot" href="/dsh/assets/session-tools.png"><img src="/dsh/assets/session-tools.png" alt="DSH 聊天中的会话创建卡、任务推荐和右栏里的关联会话。" loading="lazy"></a>
     </section>
     <section class="install" id="install"><h2>安装</h2>
@@ -26,7 +28,7 @@
     <p class="label">桌面版</p><div class="command"><code>dsh plugin --profile desktop add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
     <p class="label">Web 版</p><div class="command"><code>dsh plugin --profile web add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/compatibility.md">完整兼容说明 ↗</a></section></div>
-    <div class="info"><section><h2>怎么用</h2><p>试着说「开两个子会话并行比较 SQLite 和 PostgreSQL，各自给出本地记账工具的选型理由，结果出来后带回这里」。子会话显示在工作区侧栏的父会话下，已返回的回复可以先查看，未完成的任务可以继续等待。</p></section>
+    <div class="info"><section><h2>怎么用</h2><p>在原会话里说「新开一个会话，比较 SQLite 和 PostgreSQL 哪个更适合本地记账，把建议带回来」。收到建议后，再说「给刚才的会话追问备份与恢复，等这条追问处理完再把回复带回来」。AI 会按第二条消息的回执取回这次回复。</p></section>
     <section><h2>适用范围</h2><p>任务在普通会话之间发送。审批由 DSH 管理，收发可分别关闭。新版 DSH 运行环境请使用 Node.js 24.9.0 或更新的 24 系列。</p></section></div></main>
 <footer class="shell"><a href="https://github.com/Ryuu-64">Ryuu-64</a><a href="/dsh/zh/">@ryuu-64 DSH 插件</a></footer>
 <script src="/dsh/assets/copy.js" defer></script></body></html>

@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run parallel DeepSeek Harness sessions and bring back replies · @ryuu-64/dsh-session-tools · Ryuu</title><meta name="description" content="Use @ryuu-64/dsh-session-tools to delegate tasks to parallel child sessions in DeepSeek Harness, send follow-up requests, and bring the replies back to the original chat.">
+<title>Session Tools plugin for DeepSeek Harness · @ryuu-64/dsh-session-tools · Ryuu</title><meta name="description" content="Session Tools is a DeepSeek Harness plugin for starting sessions, sending messages across sessions, and bringing back the reply for a specific task. Use message receipts to match replies and collect parallel results as they arrive.">
 <link rel="canonical" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
 <script>if (location.hostname === "ryuu-64.github.io") location.replace("https://www.ryuu64.top/dsh/en/dsh-session-tools/" + location.search + location.hash)</script>
 <link rel="alternate" hreflang="zh-CN" href="https://www.ryuu64.top/dsh/dsh-session-tools/">
 <link rel="alternate" hreflang="en" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
 <link rel="alternate" hreflang="x-default" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
-<meta property="og:type" content="website"><meta property="og:title" content="Run parallel DeepSeek Harness sessions and bring back replies · @ryuu-64/dsh-session-tools">
-<meta property="og:url" content="https://www.ryuu64.top/dsh/en/dsh-session-tools/"><meta property="og:description" content="Use @ryuu-64/dsh-session-tools to delegate tasks to parallel child sessions in DeepSeek Harness, send follow-up requests, and bring the replies back to the original chat.">
+<meta property="og:type" content="website"><meta property="og:title" content="Session Tools plugin for DeepSeek Harness · @ryuu-64/dsh-session-tools">
+<meta property="og:url" content="https://www.ryuu64.top/dsh/en/dsh-session-tools/"><meta property="og:description" content="Session Tools is a DeepSeek Harness plugin for starting sessions, sending messages across sessions, and bringing back the reply for a specific task. Use message receipts to match replies and collect parallel results as they arrive.">
 <meta property="og:image" content="https://www.ryuu64.top/dsh/assets/session-tools.png">
 <link rel="stylesheet" href="/dsh/assets/catalog.css"></head><body>
 <header class="top shell"><a class="brand" href="/dsh/en/"><span class="monogram" aria-hidden="true">R</span>@ryuu-64 DSH plugins</a><nav aria-label="@ryuu-64 DSH plugins"><a href="/">Blog</a><a href="/dsh/dsh-session-tools/" hreflang="zh-CN">简体中文</a></nav></header>
 <main class="shell"><div class="detail-heading">
     <a class="back" href="/dsh/en/">← @ryuu-64 DSH plugins</a>
     <div class="detail-title"><span class="mark" aria-hidden="true">⇄</span><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools"><code>@ryuu-64/dsh-session-tools</code></a></div>
-    <h1>Run parallel child sessions and collect their replies</h1><p>Use @ryuu-64/dsh-session-tools to delegate tasks to parallel child sessions in DeepSeek Harness, send follow-up requests, and bring the replies back to the original chat.</p>
-    <div class="actions"><a class="primary" href="#install">Install</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-session-tools">GitHub source</a></div></div>
+    <h1>Start sessions, send messages, and collect replies</h1><p>Session Tools is a DeepSeek Harness plugin for starting sessions, sending messages across sessions, and bringing back the reply for a specific task. Use message receipts to match replies and collect parallel results as they arrive.</p>
+    <div class="actions"><a class="primary" href="#install">Install</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-session-tools">GitHub source</a></div><section class="tool-summary"><h2>Session tools</h2>
+    <dl><dt><code>session_create</code></dt><dd>Start a session and optionally send its first task.</dd><dt><code>session_send</code></dt><dd>Send a message or follow-up to an existing session and get a receipt.</dd><dt><code>session_wait</code></dt><dd>Use the receipt to get the reply for that task. You can also wait on several receipts together.</dd></dl>
+    <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/tool-reference.md">Tool and receipt reference (Chinese) ↗</a></section></div>
     <div class="detail-grid"><section class="preview"><h2>In DSH</h2><a class="screenshot" href="/dsh/assets/session-tools.png"><img src="/dsh/assets/session-tools.png" alt="DSH shows a session creation card, returned recommendation, and related conversation in the side panel." loading="lazy"></a>
     </section>
     <section class="install" id="install"><h2>Install</h2>
@@ -26,7 +28,7 @@
     <p class="label">Desktop</p><div class="command"><code>dsh plugin --profile desktop add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="en">Copy</button></div>
     <p class="label">Web</p><div class="command"><code>dsh plugin --profile web add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="en">Copy</button></div>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/compatibility.md">Compatibility notes ↗</a></section></div>
-    <div class="info"><section><h2>How to use it</h2><p>Ask the AI to start two child sessions in parallel, one to evaluate SQLite and the other PostgreSQL for a local budgeting tool, then bring their findings back. Child sessions appear under their parent in the workspace sidebar. Read finished replies as they arrive and keep waiting for the rest.</p></section>
+    <div class="info"><section><h2>How to use it</h2><p>Ask the AI to start a session that compares SQLite and PostgreSQL for a local budgeting app and brings back a recommendation. Then ask the same session a follow-up about backup and recovery. The AI can use the follow-up receipt to retrieve the reply for that request.</p></section>
     <section><h2>Coverage</h2><p>Delegation works between regular conversations. DSH handles approvals, and sending and receiving have independent controls. Recent DSH hosts need Node.js 24.9.0 or a later 24.x release.</p></section></div></main>
 <footer class="shell"><a href="https://github.com/Ryuu-64">Ryuu-64</a><a href="/dsh/en/">@ryuu-64 DSH plugins</a></footer>
 <script src="/dsh/assets/copy.js" defer></script></body></html>
