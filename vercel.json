@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/dsh-index.js": {
+      "includeFiles": "dsh/index.json"
+    }
+  },
+  "routes": [
+    { "src": "/dsh/index\\.json", "dest": "/api/dsh-index" },
+    { "handle": "filesystem" }
+  ]
+}
