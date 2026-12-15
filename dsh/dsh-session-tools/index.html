@@ -26,7 +26,16 @@
     <p class="hint">复制提示词，粘贴到 DSH 对话框发送。授权前请核对包名和版本。</p>
     <div class="prompt">
     <button class="primary" type="button" hidden aria-live="polite" aria-describedby="package-dsh-session-tools" data-copied-label="已复制，去 DSH 粘贴发送">复制安装提示词</button>
-    <details><summary>查看提示词</summary><p data-copy-text>请帮我安装 DSH 插件 @ryuu-64/dsh-session-tools 的最新版本。</p></details>
+    <details><summary>查看提示词</summary><p data-copy-text>请帮我在当前 DSH 环境中安装并启用插件
+@ryuu-64/dsh-session-tools。
+
+请使用 DSH 内置的 plugin_manager 工具：
+1. 先检查是否已经安装，已安装则确认启用状态，避免重复安装。
+2. 如果尚未安装，先查询 @ryuu-64/dsh-session-tools 在 npm 上的最新版本号，再使用 install_bundle，target 为带该版本号的包名。
+3. 如果存在版本不兼容、插件冲突或需要额外授权，请先告诉我，不要强制安装或卸载其他插件。
+4. 根据实际返回结果告诉我插件是否已生效、是否需要重启，以及如何开始使用。
+
+如果当前会话没有 plugin_manager 工具，请指导我通过「插件 → 添加插件」手动安装，不要自行修改配置文件。</p></details>
     </div>
     <details><summary>手动安装</summary>
     <p class="hint">打开 DSH 的「插件 → 添加插件」，粘贴以下包名并启用。</p><div class="command"><code data-copy-text>@ryuu-64/dsh-session-tools@0.11.1</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div><small>指定刚发布的版本时，pnpm 可能为该版本添加等待期例外。</small></details>

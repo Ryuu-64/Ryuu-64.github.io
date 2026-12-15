@@ -61,7 +61,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.02em }
 .prompt button:hover, .actions .primary:hover { background: #eeffbc }
 summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: 10px 0 }
 summary:hover, details[open] > summary { color: var(--accent) }
-.prompt p { font-size: .9rem; color: var(--ink); overflow-wrap: anywhere; user-select: all; margin: 2px 0 14px }
+.prompt p { font-size: .9rem; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; margin: 2px 0 14px }
 .card .prompt summary { text-align: center; font-size: .82rem; padding-bottom: 0 }
 .card .prompt p { margin-top: 12px }
 .install > details, .install > dl { border-top: 1px solid var(--stroke) }

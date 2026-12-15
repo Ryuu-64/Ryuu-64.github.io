@@ -24,7 +24,16 @@
     <p class="hint">Copy the prompt and send it in a DSH chat. Check the package name and version before approving.</p>
     <div class="prompt">
     <button class="primary" type="button" hidden aria-live="polite" aria-describedby="package-dsh-find-all" data-copied-label="Copied! Paste into DSH">Copy install prompt</button>
-    <details><summary>View prompt</summary><p data-copy-text>Please install the latest version of the DSH plugin @ryuu-64/dsh-find-all.</p></details>
+    <details><summary>View prompt</summary><p data-copy-text>Please install and enable the following plugin in my current DSH environment:
+@ryuu-64/dsh-find-all.
+
+Use the built-in DSH plugin_manager tool:
+1. Check whether the plugin is already installed. If so, confirm whether it is enabled and avoid reinstalling it.
+2. If it is not installed, look up the latest version of @ryuu-64/dsh-find-all on npm, then use install_bundle with the package name and that version number as the target.
+3. If the version is incompatible, another plugin conflicts, or extra permission is needed, tell me first. Do not force the installation or uninstall other plugins.
+4. Use the actual result to tell me whether the plugin is active, whether I need to restart DSH, and how to get started.
+
+If plugin_manager is unavailable in this session, guide me through Plugins → Add plugin to install it manually. Do not edit configuration files yourself.</p></details>
     </div>
     <details><summary>Install manually</summary>
     <p class="hint">In DSH, open Plugins → Add plugin, paste this package name and enable the plugin.</p><div class="command"><code data-copy-text>@ryuu-64/dsh-find-all@0.1.25</code><button type="button" hidden aria-live="polite" data-copied-label="Copied">Copy</button></div><small>For a new release, pnpm may add a waiting-period exception for that exact version.</small></details>
