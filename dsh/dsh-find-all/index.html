@@ -12,20 +12,27 @@
 <meta property="og:image" content="https://www.ryuu64.top/dsh/assets/find-all.png">
 <link rel="stylesheet" href="/dsh/assets/catalog.css"></head><body>
 <header class="top shell"><a class="brand" href="/dsh/zh/"><span class="monogram" aria-hidden="true">R</span>@ryuu-64 DSH 插件</a><nav aria-label="@ryuu-64 DSH 插件"><a href="/">博客</a><a href="/dsh/en/dsh-find-all/" hreflang="en">English</a></nav></header>
-<main class="shell"><div class="detail-heading">
+<main class="shell" data-copy-failed="请手动复制选中的文字"><div class="detail-heading">
     <a class="back" href="/dsh/zh/">← @ryuu-64 DSH 插件</a>
     <div class="detail-title"><span class="mark" aria-hidden="true">⌕</span><a href="https://www.npmjs.com/package/@ryuu-64/dsh-find-all"><code>@ryuu-64/dsh-find-all</code></a></div>
     <h1>跨工作区搜索历史聊天</h1><p>用 dsh-find-all 在 DeepSeek Harness 里全文搜索多个工作区的历史聊天。右栏保留搜索结果，点摘要跳到原消息。也可以用 Ctrl+F 或 Cmd+F 查当前对话。</p>
     <div class="actions"><a class="primary" href="#install">安装</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-find-all">GitHub 源码</a></div></div>
     <div class="detail-grid"><section class="preview"><h2>实机截图</h2><a class="screenshot" href="/dsh/assets/find-all.png"><img src="/dsh/assets/find-all.png" alt="DSH 右栏列出两个工作区的搜索结果，中间显示一条命中的对话。" loading="lazy"></a>
     </section>
-    <section class="install" id="install"><h2>安装</h2>
-    <dl><dt>插件版本</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-find-all?activeTab=versions">在 npm 查看最新版</a></dd>
-    <dt>DSH 版本</dt><dd>0.2.2-rc.5</dd></dl>
-    <p class="label">桌面版</p><div class="command"><code>dsh plugin --profile desktop add @ryuu-64/dsh-find-all</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
-    <p class="label">Web 版</p><div class="command"><code>dsh plugin --profile web add @ryuu-64/dsh-find-all</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
+    <section class="install" id="install"><h2>让 DSH 帮你安装</h2>
+    <code id="package-dsh-find-all">@ryuu-64/dsh-find-all@0.1.25</code>
+    <p class="hint">复制提示词，粘贴到 DSH 对话框发送。授权前请核对包名和版本。</p>
+    <div class="prompt">
+    <button class="primary" type="button" hidden aria-live="polite" aria-describedby="package-dsh-find-all" data-copied-label="已复制，去 DSH 粘贴发送">复制安装提示词</button>
+    <details><summary>查看提示词</summary><p data-copy-text>请用 DSH 内置的 plugin_manager 在当前配置安装并启用 `@ryuu-64/dsh-find-all@0.1.25`。不要运行终端命令或读写文件。用 list_bundles 分页按包名检查（每页 limit=18，按 nextOffset 继续），不用 list_plugins。如果已装 dsh-find-bar，先停下说明快捷键冲突。未安装时用 install_bundle，target 包含上述版本号。已安装则不重装，仅在停用时用 set_bundle 启用。遇到冲突、不兼容或需批准构建脚本时停下说明，不卸载、不绕过检查。按 application 和 nextStep 报告是否生效、是否需重启。工具不可用时指导我从「插件 → 添加插件」手动安装。</p><small>指定刚发布的版本时，pnpm 可能为该版本添加等待期例外。</small></details>
+    </div>
+    <details><summary>手动安装</summary>
+    <p class="hint">打开 DSH 的「插件 → 添加插件」，粘贴以下包名并启用。</p><div class="command"><code data-copy-text>@ryuu-64/dsh-find-all@0.1.25</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div></details>
+    <details><summary>命令行安装</summary>
+    <p class="label">桌面版</p><div class="command"><code data-copy-text>dsh plugin --profile desktop add @ryuu-64/dsh-find-all@0.1.25</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div>
+    <p class="label">Web 版</p><div class="command"><code data-copy-text>dsh plugin --profile web add @ryuu-64/dsh-find-all@0.1.25</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div></details>
+    <dl><dt>插件版本</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-find-all?activeTab=versions">在 npm 查看最新版</a></dd></dl>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-find-all/blob/main/docs/compatibility.md">完整兼容说明 ↗</a></section></div>
-    <div class="info"><section><h2>怎么用</h2><p>还记得关键词，但忘了在哪个工作区聊过？打开右栏的「搜索」，输入关键词，再点结果中的正文摘要。切换对话时，右栏会保留关键词、筛选和列表位置。</p></section>
-    <section><h2>适用范围</h2><p>右栏和精确跳转已在 DSH 0.2.2-rc.5 验证。无兼容右栏的宿主使用弹窗。单个对话里仍可用 Ctrl+F / Cmd+F。</p></section></div></main>
+    <section class="info"><h2>怎么用</h2><p>还记得关键词，但忘了在哪个工作区聊过？打开右栏的「搜索」，输入关键词，再点结果中的正文摘要。切换对话时，右栏会保留关键词、筛选和列表位置。</p></section></main>
 <footer class="shell"><a href="https://github.com/Ryuu-64">Ryuu-64</a><a href="/dsh/zh/">@ryuu-64 DSH 插件</a></footer>
 <script src="/dsh/assets/copy.js" defer></script></body></html>

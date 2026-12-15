@@ -12,20 +12,27 @@
 <meta property="og:image" content="https://www.ryuu64.top/dsh/assets/goal-history.png">
 <link rel="stylesheet" href="/dsh/assets/catalog.css"></head><body>
 <header class="top shell"><a class="brand" href="/dsh/zh/"><span class="monogram" aria-hidden="true">R</span>@ryuu-64 DSH 插件</a><nav aria-label="@ryuu-64 DSH 插件"><a href="/">博客</a><a href="/dsh/en/dsh-goal-history/" hreflang="en">English</a></nav></header>
-<main class="shell"><div class="detail-heading">
+<main class="shell" data-copy-failed="请手动复制选中的文字"><div class="detail-heading">
     <a class="back" href="/dsh/zh/">← @ryuu-64 DSH 插件</a>
     <div class="detail-title"><span class="mark" aria-hidden="true">◎</span><a href="https://www.npmjs.com/package/@ryuu-64/dsh-goal-history"><code>@ryuu-64/dsh-goal-history</code></a></div>
     <h1>回看已完成的 Goal、轮次和 Token 用量</h1><p>用 dsh-goal-history 回看 DeepSeek Harness 当前会话中已完成的 Goal、执行轮次和每个目标记录的 Token 用量。</p>
     <div class="actions"><a class="primary" href="#install">安装</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-goal-history">GitHub 源码</a></div></div>
     <div class="detail-grid"><section class="preview"><h2>实机截图</h2><a class="screenshot" href="/dsh/assets/goal-history.png"><img src="/dsh/assets/goal-history.png" alt="DSH 聊天中的目标完成卡和右栏目标历史、执行轮次及 Token 用量。" loading="lazy"></a>
     </section>
-    <section class="install" id="install"><h2>安装</h2>
-    <dl><dt>插件版本</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-goal-history?activeTab=versions">在 npm 查看最新版</a></dd>
-    <dt>DSH 版本</dt><dd>0.2.2-rc.3 / 0.2.2-rc.5</dd></dl>
-    <p class="label">桌面版</p><div class="command"><code>dsh plugin --profile desktop add @ryuu-64/dsh-goal-history</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
-    <p class="label">Web 版</p><div class="command"><code>dsh plugin --profile web add @ryuu-64/dsh-goal-history</code><button type="button" hidden data-copy-locale="zh">复制</button></div>
+    <section class="install" id="install"><h2>让 DSH 帮你安装</h2>
+    <code id="package-dsh-goal-history">@ryuu-64/dsh-goal-history@0.1.9</code>
+    <p class="hint">复制提示词，粘贴到 DSH 对话框发送。授权前请核对包名和版本。</p>
+    <div class="prompt">
+    <button class="primary" type="button" hidden aria-live="polite" aria-describedby="package-dsh-goal-history" data-copied-label="已复制，去 DSH 粘贴发送">复制安装提示词</button>
+    <details><summary>查看提示词</summary><p data-copy-text>请用 DSH 内置的 plugin_manager 在当前配置安装并启用 `@ryuu-64/dsh-goal-history@0.1.9`。不要运行终端命令或读写文件。用 list_bundles 分页按包名检查（每页 limit=18，按 nextOffset 继续），不用 list_plugins。未安装时用 install_bundle，target 包含上述版本号。已安装则不重装，仅在停用时用 set_bundle 启用。遇到冲突、不兼容或需批准构建脚本时停下说明，不卸载、不绕过检查。按 application 和 nextStep 报告是否生效、是否需重启。工具不可用时指导我从「插件 → 添加插件」手动安装。</p><small>指定刚发布的版本时，pnpm 可能为该版本添加等待期例外。</small></details>
+    </div>
+    <details><summary>手动安装</summary>
+    <p class="hint">打开 DSH 的「插件 → 添加插件」，粘贴以下包名并启用。</p><div class="command"><code data-copy-text>@ryuu-64/dsh-goal-history@0.1.9</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div></details>
+    <details><summary>命令行安装</summary>
+    <p class="label">桌面版</p><div class="command"><code data-copy-text>dsh plugin --profile desktop add @ryuu-64/dsh-goal-history@0.1.9</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div>
+    <p class="label">Web 版</p><div class="command"><code data-copy-text>dsh plugin --profile web add @ryuu-64/dsh-goal-history@0.1.9</code><button type="button" hidden aria-live="polite" data-copied-label="已复制">复制</button></div></details>
+    <dl><dt>插件版本</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-goal-history?activeTab=versions">在 npm 查看最新版</a></dd></dl>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-goal-history/blob/main/docs/compatibility.md">完整兼容说明 ↗</a></section></div>
-    <div class="info"><section><h2>怎么用</h2><p>目标完成后，在收尾回复下方点「查看目标」，右栏会打开这条目标。展开目标可看原目标和变更历史，执行轮次显示已启动的自动续跑轮次和上限。点开用量，可查计入的助手回复和 Token 明细。</p></section>
-    <section><h2>适用范围</h2><p>只查看当前会话。每个目标的用量汇总从创建到完成或清除期间记录的助手回复。编辑、暂停和清除目标由 DSH 负责。</p></section></div></main>
+    <section class="info"><h2>怎么用</h2><p>目标完成后，在收尾回复下方点「查看目标」，右栏会打开这条目标。展开目标可看原目标和变更历史，执行轮次显示已启动的自动续跑轮次和上限。点开用量，可查计入的助手回复和 Token 明细。</p></section></main>
 <footer class="shell"><a href="https://github.com/Ryuu-64">Ryuu-64</a><a href="/dsh/zh/">@ryuu-64 DSH 插件</a></footer>
 <script src="/dsh/assets/copy.js" defer></script></body></html>

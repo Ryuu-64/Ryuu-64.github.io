@@ -9,26 +9,33 @@
 <link rel="alternate" hreflang="x-default" href="https://www.ryuu64.top/dsh/en/dsh-session-tools/">
 <meta property="og:type" content="website"><meta property="og:title" content="Session Tools plugin for DeepSeek Harness · @ryuu-64/dsh-session-tools">
 <meta property="og:url" content="https://www.ryuu64.top/dsh/en/dsh-session-tools/"><meta property="og:description" content="Session Tools is a DeepSeek Harness plugin for starting sessions, sending messages across sessions, and bringing back the reply for a specific task. Use message receipts to match replies and collect parallel results as they arrive.">
-<meta property="og:image" content="https://www.ryuu64.top/dsh/assets/session-tools.png">
+<meta property="og:image" content="https://www.ryuu64.top/dsh/assets/session-tools-en.png">
 <link rel="stylesheet" href="/dsh/assets/catalog.css"></head><body>
 <header class="top shell"><a class="brand" href="/dsh/en/"><span class="monogram" aria-hidden="true">R</span>@ryuu-64 DSH plugins</a><nav aria-label="@ryuu-64 DSH plugins"><a href="/">Blog</a><a href="/dsh/dsh-session-tools/" hreflang="zh-CN">简体中文</a></nav></header>
-<main class="shell"><div class="detail-heading">
+<main class="shell" data-copy-failed="Copy the selected text manually"><div class="detail-heading">
     <a class="back" href="/dsh/en/">← @ryuu-64 DSH plugins</a>
     <div class="detail-title"><span class="mark" aria-hidden="true">⇄</span><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools"><code>@ryuu-64/dsh-session-tools</code></a></div>
     <h1>Start sessions, send messages, and collect replies</h1><p>Session Tools is a DeepSeek Harness plugin for starting sessions, sending messages across sessions, and bringing back the reply for a specific task. Use message receipts to match replies and collect parallel results as they arrive.</p>
     <div class="actions"><a class="primary" href="#install">Install</a><a class="secondary" href="https://github.com/Ryuu-64/dsh-session-tools">GitHub source</a></div><section class="tool-summary"><h2>Session tools</h2>
     <dl><dt><code>session_create</code></dt><dd>Start a session and optionally send its first task.</dd><dt><code>session_send</code></dt><dd>Send a message or follow-up to an existing session and get a receipt.</dd><dt><code>session_wait</code></dt><dd>Use the receipt to get the reply for that task. You can also wait on several receipts together.</dd></dl>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/tool-reference.md">Tool and receipt reference (Chinese) ↗</a></section></div>
-    <div class="detail-grid"><section class="preview"><h2>In DSH</h2><a class="screenshot" href="/dsh/assets/session-tools.png"><img src="/dsh/assets/session-tools.png" alt="DSH shows a session creation card, returned recommendation, and related conversation in the side panel." loading="lazy"></a>
+    <div class="detail-grid"><section class="preview"><h2>In DSH</h2><a class="screenshot" href="/dsh/assets/session-tools-en.png"><img src="/dsh/assets/session-tools-en.png" alt="DSH shows a session creation card, returned recommendation, and related conversation in the side panel." loading="lazy"></a>
     </section>
-    <section class="install" id="install"><h2>Install</h2>
+    <section class="install" id="install"><h2>Let DSH install it</h2>
+    <code id="package-dsh-session-tools">@ryuu-64/dsh-session-tools@0.11.1</code>
+    <p class="hint">Copy the prompt and send it in a DSH chat. Check the package name and version before approving.</p>
+    <div class="prompt">
+    <button class="primary" type="button" hidden aria-live="polite" aria-describedby="package-dsh-session-tools" data-copied-label="Copied! Paste into DSH">Copy install prompt</button>
+    <details><summary>View prompt</summary><p data-copy-text>Use the built-in DSH plugin_manager to install and enable `@ryuu-64/dsh-session-tools@0.11.1` in the current profile. Do not run shell commands or access files. Check by name with list_bundles (limit=18 per page, follow nextOffset). Skip list_plugins. If missing, use install_bundle with the exact version above. Do not reinstall. Use set_bundle only if disabled. Stop and report conflicts, incompatibility or build script approval requests. Do not remove plugins or bypass checks. Report activation and any restart using application and nextStep. If unavailable, guide me through Plugins → Add plugin.</p><small>For a new release, pnpm may add a waiting-period exception for that exact version.</small></details>
+    </div>
+    <details><summary>Install manually</summary>
+    <p class="hint">In DSH, open Plugins → Add plugin, paste this package name and enable the plugin.</p><div class="command"><code data-copy-text>@ryuu-64/dsh-session-tools@0.11.1</code><button type="button" hidden aria-live="polite" data-copied-label="Copied">Copy</button></div></details>
+    <details><summary>Install from the terminal</summary>
+    <p class="label">Desktop</p><div class="command"><code data-copy-text>dsh plugin --profile desktop add @ryuu-64/dsh-session-tools@0.11.1</code><button type="button" hidden aria-live="polite" data-copied-label="Copied">Copy</button></div>
+    <p class="label">Web</p><div class="command"><code data-copy-text>dsh plugin --profile web add @ryuu-64/dsh-session-tools@0.11.1</code><button type="button" hidden aria-live="polite" data-copied-label="Copied">Copy</button></div></details>
     <dl><dt>npm package</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools">@ryuu-64/dsh-session-tools</a></dd>
-    <dt>Plugin release</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools?activeTab=versions">View the latest release on npm</a></dd>
-    <dt>DSH versions</dt><dd>0.2.0-rc.2 / 0.2.2-rc.3 / 0.2.2-rc.5</dd></dl>
-    <p class="label">Desktop</p><div class="command"><code>dsh plugin --profile desktop add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="en">Copy</button></div>
-    <p class="label">Web</p><div class="command"><code>dsh plugin --profile web add @ryuu-64/dsh-session-tools</code><button type="button" hidden data-copy-locale="en">Copy</button></div>
+    <dt>Plugin release</dt><dd><a href="https://www.npmjs.com/package/@ryuu-64/dsh-session-tools?activeTab=versions">View the latest release on npm</a></dd></dl>
     <a class="docs" href="https://github.com/Ryuu-64/dsh-session-tools/blob/main/docs/compatibility.md">Compatibility notes ↗</a></section></div>
-    <div class="info"><section><h2>How to use it</h2><p>Ask the AI to start a session that compares SQLite and PostgreSQL for a local budgeting app and brings back a recommendation. Then ask the same session a follow-up about backup and recovery. The AI can use the follow-up receipt to retrieve the reply for that request.</p></section>
-    <section><h2>Coverage</h2><p>Delegation works between regular conversations. DSH handles approvals, and sending and receiving have independent controls. Recent DSH hosts need Node.js 24.9.0 or a later 24.x release.</p></section></div></main>
+    <section class="info"><h2>How to use it</h2><p>Ask the AI to start a session that compares SQLite and PostgreSQL for a local budgeting app and brings back a recommendation. Then ask the same session a follow-up about backup and recovery. The AI can use the follow-up receipt to retrieve the reply for that request.</p></section></main>
 <footer class="shell"><a href="https://github.com/Ryuu-64">Ryuu-64</a><a href="/dsh/en/">@ryuu-64 DSH plugins</a></footer>
 <script src="/dsh/assets/copy.js" defer></script></body></html>
